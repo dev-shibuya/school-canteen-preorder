@@ -32,16 +32,27 @@ class SupabaseClient:
         if not self.url or not self.anon_key or not self.service_role_key:
             raise SupabaseError("Supabase environment variables are not configured.", 500)
 
+
     def _service_headers(self, extra=None):
         self._ensure_configured()
+    
         headers = {
             "apikey": self.service_role_key,
-            "Authorization": f"Bearer {self.service_role_key}",
             "Content-Type": "application/json",
         }
+    
+        # New Supabase sb_secret keys are API keys,
+        # not JWTs. Do not send them as Bearer tokens.
+        if self.service_role_key.startswith("eyJ"):
+            headers["Authorization"] = (
+                f"Bearer {self.service_role_key}"
+            )
+    
         if extra:
             headers.update(extra)
+    
         return headers
+
 
     def _anon_headers(self, access_token: str = None):
         self._ensure_configured()

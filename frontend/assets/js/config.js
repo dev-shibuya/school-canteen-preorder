@@ -4,7 +4,7 @@ window.APP_CONFIG = {
   // Replace the production URL below with your deployed Render Web Service URL in Phase 12
   API_BASE_URL: isLocalHost
     ? "http://127.0.0.1:5000"
-    : "https://school-canteen-api.onrender.com",
+    : "https://school-canteen-preorder.onrender.com",
   CURRENCY_SYMBOL: "₹",
   SAMPLE_CATEGORIES: [
     { id: "sample-cat-1", category_name: "Hot Meals" },

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Obsidian Canteen</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Schedule &amp; Pay</p>
+          <h1>Pre-Order Checkout</h1>
+        </div>
+        <a href="cart.html" class="btn btn-outline btn-sm">Edit Cart</a>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start;">
+        <form id="checkout-form" class="card">
+          <p class="eyebrow">Pickup Details</p>
+          <h3 style="margin-bottom:1rem;">Select Date &amp; Time Slot</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="checkout-date">Pickup Date (up to 7 days ahead)</label>
+            <input type="date" id="checkout-date" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="checkout-slot">Pickup Time Slot</label>
+            <select id="checkout-slot" class="form-control" required></select>
+          </div>
+
+          <p class="text-muted" style="font-size:0.84rem; margin-bottom:1.25rem;">
+            Pre-orders close 15 minutes before slot start. You may cancel eligible orders at least 30 minutes before pickup.
+          </p>
+
+          <button type="submit" id="place-order-btn" class="btn btn-primary" style="width:100%;">
+            Place Pre-Order &amp; Pay
+          </button>
+        </form>
+
+        <div id="checkout-summary"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("checkout");
+      window.cartModule.initCheckoutPage();
+    });
+  </script>
+</body>
+</html>

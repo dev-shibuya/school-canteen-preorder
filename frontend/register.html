@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Obsidian Canteen</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="auth-wrapper">
+    <div class="container" style="display:flex; justify-content:center;">
+      <div class="card card-gold auth-card">
+        <p class="eyebrow">Student Onboarding</p>
+        <h2 style="margin-bottom:0.35rem;">Create Account</h2>
+        <p class="text-muted" style="margin-bottom:1.5rem; font-size:0.9rem;">
+          Public registration creates a Student account. Staff &amp; Admin roles are assigned by an administrator.
+        </p>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="form-control" required minlength="2" placeholder="Aarav Sharma" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">School Email</label>
+            <input type="email" id="reg-email" class="form-control" required placeholder="aarav@school.edu" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password (min 6 chars)</label>
+            <input type="password" id="reg-password" class="form-control" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <input type="password" id="reg-confirm" class="form-control" required minlength="6" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Create Student Account</button>
+        </form>
+
+        <p class="text-muted" style="margin-top:1.1rem; text-align:center; font-size:0.88rem;">
+          Already have an account? <a href="login.html">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("register");
+      window.authModule.initRegisterPage();
+    });
+  </script>
+</body>
+</html>

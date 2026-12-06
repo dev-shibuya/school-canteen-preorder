@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Obsidian Canteen</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="auth-wrapper">
+    <div class="container" style="display:flex; justify-content:center;">
+      <div class="card card-gold auth-card">
+        <p class="eyebrow">Account Access</p>
+        <h2 style="margin-bottom:0.35rem;">Sign In</h2>
+        <p class="text-muted" style="margin-bottom:1.5rem; font-size:0.9rem;">
+          Access your Student, Canteen Staff, or Admin dashboard.
+        </p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" required placeholder="student@school.edu" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Sign In</button>
+        </form>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.1rem; font-size:0.86rem;">
+          <button type="button" id="forgot-password-btn" class="btn btn-outline btn-sm">Forgot Password?</button>
+          <a href="register.html">New student? Register</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("login");
+      window.authModule.initLoginPage();
+    });
+  </script>
+</body>
+</html>

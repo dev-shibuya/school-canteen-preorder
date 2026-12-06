@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart | Obsidian Canteen</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Review Selection</p>
+          <h1>Your Shopping Cart</h1>
+        </div>
+        <a href="menu.html" class="btn btn-outline btn-sm">Continue Browsing</a>
+      </div>
+
+      <div class="grid" style="grid-template-columns: 2fr 1fr; align-items:start;">
+        <div id="cart-items-container"></div>
+        <div id="cart-summary"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("cart");
+      window.cartModule.renderCartPage();
+    });
+  </script>
+</body>
+</html>

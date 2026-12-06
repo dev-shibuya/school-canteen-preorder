@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Canteen | Digital Pre-Ordering</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Obsidian Dining School Canteen</p>
+        <h1>Skip the Queue. Reserve Fresh Meals Ahead.</h1>
+        <p class="text-muted" style="margin-top:0.85rem; max-width:560px;">
+          Browse today's menu, pick your Morning Break or Lunch slot, pay digitally via Razorpay,
+          and collect your order in seconds with your verified QR pass.
+        </p>
+        <div class="hero-cta-group">
+          <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+          <a href="register.html" class="btn btn-outline">Student Sign Up</a>
+          <a href="login.html" class="btn btn-umber">Portal Login</a>
+        </div>
+      </div>
+
+      <div class="card card-gold">
+        <p class="eyebrow">Pre-Ordering Rules</p>
+        <h3 style="margin-bottom:0.75rem;">Smart Campus Scheduling</h3>
+        <ul style="padding-left:1.15rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.45rem;">
+          <li>Pre-orders open up to <strong class="text-gold">7 days</strong> in advance.</li>
+          <li>Ordering closes <strong class="text-gold">15 minutes</strong> before slot start.</li>
+          <li>Cancel eligible orders up to <strong class="text-gold">30 minutes</strong> before pickup.</li>
+          <li>Instant pickup verification via QR or <code>SC-XXXXXX</code> code.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Daily Schedule</p>
+          <h2>Available Pickup Slots</h2>
+        </div>
+        <a href="menu.html" class="btn btn-outline btn-sm">Order Now</a>
+      </div>
+      <div class="grid grid-2" id="landing-slots-grid"></div>
+    </div>
+  </section>
+
+  <section class="page-section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Chef's Selection</p>
+          <h2>Featured Menu Items</h2>
+        </div>
+        <a href="menu.html" class="btn btn-primary btn-sm">View Full Menu</a>
+      </div>
+      <div class="grid grid-4" id="featured-menu-grid"></div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="reviews-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('reviews-modal').classList.remove('open')">Close</button>
+      </div>
+      <div id="reviews-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">Obsidian Canteen Digital Pre-Ordering System &bull; Powered by Flask, Supabase &amp; Razorpay</div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/menu.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("home");
+      window.menuModule.initLandingPage();
+    });
+  </script>
+</body>
+</html>

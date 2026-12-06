@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Obsidian Canteen</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Freshly Prepared Daily</p>
+          <h1>Canteen Menu</h1>
+        </div>
+        <a href="cart.html" class="btn btn-primary">View Cart</a>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chip-row" id="category-chips"></div>
+        <input
+          type="search"
+          id="menu-search"
+          class="form-control"
+          style="max-width:290px;"
+          placeholder="Search dishes..."
+        />
+      </div>
+
+      <div class="grid grid-3" id="menu-grid"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="reviews-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('reviews-modal').classList.remove('open')">Close</button>
+      </div>
+      <div id="reviews-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/menu.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("menu");
+      window.menuModule.initMenuPage();
+    });
+  </script>
+</body>
+</html>

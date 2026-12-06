@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Obsidian Canteen</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">System Governance &amp; Analytics</p>
+          <h1>Administrator Dashboard</h1>
+        </div>
+        <a href="staff-dashboard.html" class="btn btn-outline btn-sm">Menu &amp; Kitchen Ops</a>
+      </div>
+
+      <div class="grid grid-4" id="admin-kpis" style="margin-bottom:2rem;"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-admin-analytics">Sales &amp; Wastage</button>
+        <button class="tab-btn" data-tab="tab-admin-orders">All Orders</button>
+        <button class="tab-btn" data-tab="tab-admin-users">Users &amp; Roles</button>
+        <button class="tab-btn" data-tab="tab-admin-payments">Transactions</button>
+        <button class="tab-btn" data-tab="tab-admin-settings">Settings &amp; Slots</button>
+        <button class="tab-btn" data-tab="tab-admin-reviews">Feedback</button>
+      </div>
+
+      <section id="tab-admin-analytics" class="tab-panel active">
+        <div class="grid grid-2" style="align-items:start;">
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Popular Food Items</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Item</th><th>Units Ordered</th><th>Revenue</th></tr>
+                </thead>
+                <tbody id="admin-popular-items"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Demand &amp; Wastage Watch</h3>
+            <div id="admin-wastage-alerts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-admin-orders" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Student</th><th>Pickup</th><th>Items</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody id="admin-orders-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-admin-users" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="admin-users-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-admin-payments" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>User</th><th>Amount</th><th>Status</th><th>Razorpay Order</th><th>Razorpay Payment</th></tr>
+            </thead>
+            <tbody id="admin-payments-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-admin-settings" class="tab-panel">
+        <div class="grid grid-2" style="align-items:start;">
+          <form id="admin-settings-form" class="card card-gold">
+            <h3 style="margin-bottom:1rem;">Ordering &amp; Cancellation Rules</h3>
+            <div class="form-group">
+              <label class="form-label" for="set-cancel-mins">Cancellation Cutoff (minutes before slot)</label>
+              <input type="number" id="set-cancel-mins" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-preorder-mins">Pre-Order Cutoff (minutes before slot)</label>
+              <input type="number" id="set-preorder-mins" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-advance-days">Max Advance Days</label>
+              <input type="number" id="set-advance-days" class="form-control" min="1" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-canteen-open">Canteen Ordering Status</label>
+              <select id="set-canteen-open" class="form-control">
+                <option value="true">Open</option>
+                <option value="false">Paused</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Pickup Slots</h3>
+            <form id="admin-slot-form" style="margin-bottom:1.25rem;">
+              <div class="form-group">
+                <input type="text" id="slot-name" class="form-control" required placeholder="Slot Name (e.g., Afternoon Break)" />
+              </div>
+              <div class="grid grid-3">
+                <input type="time" id="slot-start" class="form-control" required />
+                <input type="time" id="slot-end" class="form-control" required />
+                <input type="number" id="slot-cap" class="form-control" required placeholder="Capacity" min="1" value="80" />
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm" style="margin-top:0.75rem;">Add Slot</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Slot</th><th>Time</th><th>Capacity</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="admin-slots-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-admin-reviews" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dish</th><th>Student</th><th>Rating</th><th>Comment</th><th>Action</th></tr>
+            </thead>
+            <tbody id="admin-reviews-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.ui.renderNavbar("admin");
+      window.adminModule.init();
+    });
+  </script>
+</body>
+</html>
